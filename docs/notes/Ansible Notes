@@ -1,0 +1,177 @@
+# Ansible para SysAdmins - Anotações do Bruno Mendes Augusto
+
+## Sobre o treinamento
+Este treinamento foi voltado para SysAdmins que desejam automatizar tarefas rotineiras com Ansible, focando em prática (hands-on) e aplicações reais.
+
+## Conteúdo abordado
+- Arquitetura e funcionamento do Ansible
+- Instalação em diferentes sistemas
+- Comandos Ad-Hoc
+- Playbooks
+- Variáveis e Inventory
+- Provisionamento Linux e Windows
+- Roles, Templates, Handlers
+
+---
+
+## Links úteis
+- Documentação Ansible: https://docs.ansible.com/
+- Sintaxe YAML: https://yaml.org/spec/1.2.2/
+- Validador YAML: https://www.yamllint.com/
+
+## Ambiente e pré-requisitos
+```bash
+echo "bruno ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/bruno
+sudo chown -R bruno:bruno /etc/ansible/
+sudo chmod 700 /home/bruno/.ssh
+sudo chmod 600 /home/bruno/.ssh/authorized_keys
+```
+
+### SSH
+```bash
+ssh-keygen -b 2048 -t rsa -f ansible-key
+ssh-copy-id -i ansible-key.pub bruno@10.0.1.24
+```
+
+### Config .ssh/config
+```ini
+Host bruno
+  IdentityFile ~/.ssh/ansible-key
+```
+
+## Instalação do Ansible
+```bash
+# Via PIP
+yum install python3-pip -y
+pip3 install --upgrade pip
+pip3 install ansible
+
+# Via gerenciador
+sudo yum install epel-release -y
+sudo amazon-linux-extras install epel -y
+yum install ansible -y
+```
+
+## Configuração do Ansible
+```bash
+sudo touch /var/log/ansible.log
+sudo chown $USER:$USER /var/log/ansible.log
+sudo chmod 644 /var/log/ansible.log
+
+ansible-config init > /etc/ansible/ansible.cfg
+```
+
+### Ordem de prioridade de ansible.cfg
+1. Variável de ambiente `ANSIBLE_CONFIG`
+2. `./ansible.cfg`
+3. `~/.ansible.cfg`
+4. `/etc/ansible/ansible.cfg`
+
+## Comandos Ad-Hoc
+```bash
+ansible all -m ping
+ansible all -a "ls /tmp"
+ansible all -m yum -a "name=nginx state=latest" -b
+```
+
+## Ansible Facts
+```bash
+ansible all -m setup | less
+ansible all -m setup -a 'filter=ansible_default_ipv4'
+```
+
+## Inventários
+- Estático: arquivos INI/YAML
+- Dinâmico: AWS EC2 (plugin)
+
+```bash
+ansible-inventory -i aws_ec2.yml --list
+ansible -i aws_ec2.yml all -m ping
+```
+
+## Variáveis em tempo de execução
+```bash
+ansible-playbook play.yml --extra-vars "var1=valor1 var2=valor2"
+```
+
+## Playbooks
+```yaml
+- name: Exemplo de playbook
+  hosts: all
+  tasks:
+    - name: Atualizar pacotes
+      yum:
+        name: "*"
+        state: latest
+```
+
+## Tags
+```bash
+ansible-playbook play.yml --tags "install"
+```
+
+## Condicionais
+```yaml
+tasks:
+  - name: Executar apenas no Amazon Linux
+    debug:
+      msg: "Amazon Linux"
+    when: ansible_distribution == "Amazon"
+```
+
+## Loops
+```yaml
+- name: Criar arquivos
+  copy:
+    dest: "/tmp/{{ item }}"
+    content: "arquivo {{ item }}"
+  loop:
+    - file1.txt
+    - file2.txt
+```
+
+## Roles
+```bash
+ansible-galaxy init minha_role
+```
+
+Estrutura:
+- tasks/
+- handlers/
+- templates/
+- files/
+- vars/
+- defaults/
+
+## Ansible Vault
+```bash
+ansible-vault encrypt vars.yml
+ansible-vault decrypt vars.yml
+ansible-playbook play.yml --ask-vault-password
+```
+
+## Ansible Galaxy
+```bash
+ansible-galaxy collection install community.mysql
+ansible-galaxy role init nginx
+```
+
+## WinRM e Windows Targets
+- Porta: 5985/5986
+- Requisitos: `pywinrm`
+
+```bash
+pip install pywinrm
+python -m winrm.cli -u Administrator -p 'senha' http://IP:5985/wsman
+```
+
+## Extras
+- `ansible-console` para execução interativa
+- `ansible-doc` para consultar módulos
+- `ansible-inventory` para inspeção de inventário
+
+---
+
+**Autor:** Bruno Mendes Augusto
+**GitHub:** [bruno0nline](https://github.com/bruno0nline)
+

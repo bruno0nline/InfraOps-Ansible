@@ -1,0 +1,46 @@
+[defaults]
+# Inventory
+inventory = ./ansible/inventory/hosts
+host_key_checking = False
+
+# Roles
+roles_path = ./ansible/roles
+
+# SSH
+remote_user = ansible
+private_key_file = ./ansible/.ssh/ansible-key
+timeout = 30
+
+# Output
+stdout_callback = yaml
+bin_ansible_callbacks = True
+
+# Logging
+log_path = ./ansible.log
+
+# Performance
+forks = 10
+gathering = smart
+fact_caching = jsonfile
+fact_caching_connection = /tmp/ansible_facts
+fact_caching_timeout = 3600
+
+# Privilege Escalation
+become = True
+become_method = sudo
+become_user = root
+become_ask_pass = False
+
+[inventory]
+enable_plugins = host_list, script, auto, yaml, ini, toml, aws_ec2
+
+[privilege_escalation]
+become = True
+become_method = sudo
+become_user = root
+become_ask_pass = False
+
+[ssh_connection]
+ssh_args = -o ControlMaster=auto -o ControlPersist=60s
+pipelining = True
+control_path = /tmp/ansible-ssh-%%h-%%p-%%r

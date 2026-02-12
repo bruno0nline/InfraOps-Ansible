@@ -1,0 +1,22 @@
+# Ansible Inventory Example
+# Copy to ansible/inventory/hosts and update with your hosts
+
+[ansible]
+host1 ansible_host=10.0.0.10 ansible_python_interpreter=/usr/bin/python3
+
+[debian]
+debian-server ansible_host=10.0.0.20
+
+[redhat]
+rhel-server ansible_host=10.0.0.30
+
+[winserver]
+win-server ansible_host=winserver.domain.local
+
+[linux:children]
+ansible
+debian
+redhat
+
+[windows:children]
+winserver

@@ -1,0 +1,49 @@
+1) Instale as biliotecas do Kerberos em seu ambiente, conforme sua distribuição (Para maiores detalhes, acesse a docuemntação oficial do Ansible):
+
+    # Through Yum (RHEL/Centos/Fedora for the older version)
+    yum -y install gcc python-devel krb5-devel krb5-libs krb5-workstation
+
+    # Through DNF (RHEL/Centos/Fedora for the newer version)
+    dnf -y install gcc python3-devel krb5-devel krb5-libs krb5-workstation
+
+    # Through Apt (Ubuntu)
+    sudo apt-get install python-dev libkrb5-dev krb5-user
+
+    # PIP3 Python Tools
+    pip3 install pywinrm[kerberos]
+    pip3 install kerberos
+
+2) Configure o DNS Client (/etc/resolv.conf) de sua máquina conforme exemplo abaixo:
+
+    search seudominio.local
+    nameserver 192.168.1.1 (alterar aqui para o IP de seu servidor de DNS)
+
+3) Crie o arquivo /etc/krb5.conf conforme exemplo abaixo:
+
+    [realms]
+    SEUDOMINIO.LOCAL = {
+      kdc = SERVER.SEUDOMINIO.LOCAL
+    }
+    [domain_realm]
+      .seudominio.local = SEUDOMINIO.LOCAL
+
+4) Valide a configuração através do comando kinit usuario@SEUDOMINIO.LOCAL. Este comando irá solicitar sua senha e obter um ticket de seu Domain Controler para autenticação. Após sua execução, se ocorrer tudo bem, execute klist e veja se o ticket foi obtido com sucesso.
+Caso tenha sido obtido, execute kdestroy para eliminá-lo. Do contrário, reveja os passos anteriores.
+
+5) Configure seu arquivo de inventário conforme exemplo abaixo (para maiores exemplos, procure a documentação oficial do Ansible:
+
+    ansible_user: usuario@SEUDOMINIO.LOCAL (Lembre-se de que essa entrada é case-sensitive.)
+    ansible_password: 'Sua Senha Aqui'
+    ansible_connection: winrm
+    ansible_port: 5985
+    ansible_winrm_transport: kerberos
+    ansible_winrm_kinit_mode: manual
+
+6) Altere em seu inventário, a identificação de seu target para FQDN, caso esteja com endereço IP.
+
+7) Execute uma task (win_ping por exemplo) para validar todo o processo. Lembre-se de utilizar o -vvv para troubleshooting.
+
+
+
+
+

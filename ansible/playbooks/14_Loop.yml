@@ -1,0 +1,17 @@
+---
+
+- name: Ansible Loop
+  hosts: all
+  tasks:
+    - name: USER | Add User
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+        #groups: "wheel"
+        groups: "{{ 'wheel' if ansible_distribution == 'Amazon' else 'sudo' }}"
+      loop:
+        - eddie
+        - dime
+        - taylor
+
+...

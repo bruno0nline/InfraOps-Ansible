@@ -1,0 +1,35 @@
+
+
+ansible -m amazon.aws.ec2_instance_info -a "region=us-east-1" -c local localhost
+
+aws ec2 describe-instances --query "Reservations[].Instances[].{Name: Tags[?Key=='Name']|[0].Value, ID: InstanceId}" --output table
+
+yamllint inventory/aws/ec2.yml
+
+ansible-galaxy collection install amazon.aws --force
+sudo rm -rf /usr/local/aws-cli
+rm -rf ~/.ansible ~/.cache/pip ~/.local/lib/python3.9/site-packages/ansible_collections/amazon/aws
+pip install --upgrade --force-reinstall ansible boto3 botocore
+
+pip uninstall -y awscli python-dateutil
+pip install --upgrade --force-reinstall awscli ansible boto3 botocore
+aws --version
+ansible --version
+
+
+ansible-inventory -i /inventory/aws/ec2.yml --list
+
+
+sudo yum remove aws-cli -y
+rm -rf ~/.aws
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+aws --version
+aws configure
+
+
+
+
+
+

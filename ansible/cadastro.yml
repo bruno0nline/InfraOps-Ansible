@@ -1,0 +1,22 @@
+---
+
+bandas:
+  - "Black Sabbath"
+  - "Pantera"
+  - "Slayer"
+  - "Megadeth"
+  - "Metallica"
+  - "Dio"
+
+cadastro:
+  nome: bruno
+  sobrenome: mendes
+  idade: 32
+  endereco:
+    cidade: BH
+    estado: "Minas Gerais"
+    rua: xzy
+  bandas-favoritas: "{{ bandas }}"
+
+
+...

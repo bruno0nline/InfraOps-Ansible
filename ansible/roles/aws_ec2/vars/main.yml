@@ -1,0 +1,15 @@
+---
+
+ssh_key: Ansible-Key
+instance_type: t2.micro
+vpc_subnet_id: subnet-0d33d51515905ccbc
+image_id: ami-07cfdf9fc5b12bac3
+region: us-east-1 
+
+tag_name: Ansible AWX Server
+tag_ambiente: HML
+tag_owner: Bruno
+
+DISK_size: 20
+
+...

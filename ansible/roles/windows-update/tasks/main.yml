@@ -1,0 +1,22 @@
+---
+- name: Criar diretório C:\temp\ansible\update se não existir
+  win_file:
+    path: C:\temp\ansible\update
+    state: directory
+
+- name: Instalar atualizações no Windows
+  win_updates:
+    category_names: "{{ win_update_categories }}"
+    reboot: "{{ win_update_reboot }}"
+  register: win_update_result
+
+- name: Copiar log das atualizações aplicadas
+  win_template:
+    src: update_log.txt.j2
+    dest: C:\temp\ansible\update\ansible-update-log.txt
+  when: win_update_result.updates | length > 0
+
+- name: Mostrar atualizações aplicadas
+  debug:
+    var: win_update_result
+

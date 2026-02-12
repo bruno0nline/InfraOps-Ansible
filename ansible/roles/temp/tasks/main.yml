@@ -1,0 +1,14 @@
+- name: Instalacao de pacotes via variaveis
+  block:
+    - name: Install packages using DNF
+      ansible.builtin.dnf:
+        name: "{{ packages }}"
+        state: latest
+      when: ansible_pkg_mgr == "dnf"
+  
+    - name: Install packages using APT
+      ansible.builtin.apt:
+        name: "{{ packages }}"
+        state: latest
+      when: ansible_pkg_mgr == "apt"
+  become: yes

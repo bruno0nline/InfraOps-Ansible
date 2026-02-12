@@ -1,0 +1,96 @@
+# Ansible
+*.retry
+*.log
+.vault_pass
+.vault_password
+
+# AWS Credentials (CRÍTICO)
+.aws/credentials
+.aws/config
+*_accessKeys.csv
+*_credentials.csv
+Ansible_accessKeys.csv
+Bruno_credentials.csv
+Bruno_accessKeys.csv
+
+# SSH Keys e Certificados (CRÍTICO)
+*.pem
+*.ppk
+*.key
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+authorized_keys
+known_hosts
+.ssh/
+
+# Ansible Sensitive Files
+ansible/group_vars/all
+ansible/group_vars/windows
+ansible/group_vars/ntlm
+ansible/group_vars/kerberos
+ansible/group_vars/https
+ansible/host_vars/*
+!ansible/host_vars/*.example
+
+# Inventários com dados reais
+ansible/inventory/hosts
+!ansible/inventory/hosts.example
+!ansible/inventory/localhost
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*~
+
+# Sensitive data
+secrets.yml
+vault.yml
+passwords.txt
+credentials.yml
+*.secret
+*.private
+
+# Logs
+*.log
+logs/
+ansible.log
+
+# Archives que podem conter dados sensíveis
+roles-playbooks.tar.gz
+
+# Terraform (se usar)
+*.tfstate
+*.tfstate.backup
+.terraform/
+
+# Vagrant (se usar)
+.vagrant/

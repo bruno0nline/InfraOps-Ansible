@@ -1,0 +1,29 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# YAML files
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Shell scripts
+*.sh text eol=lf
+
+# Python files
+*.py text eol=lf
+
+# Jinja2 templates
+*.j2 text eol=lf
+
+# Documentation
+*.md text eol=lf
+*.txt text eol=lf
+
+# Archives
+*.tar.gz binary
+*.zip binary
+*.tgz binary
+
+# Keys and certificates
+*.pem binary
+*.ppk binary
+*.key binary

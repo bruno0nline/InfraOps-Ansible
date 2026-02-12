@@ -1,0 +1,11 @@
+---
+
+- name: Amazon Linux | Update System
+  import_tasks: ansible.yml
+  when: ansible_distribution == "Amazon"
+
+- name: Debian | Update System
+  import_tasks: debian.yml
+  when: ansible_distribution == "Debian"
+
+...

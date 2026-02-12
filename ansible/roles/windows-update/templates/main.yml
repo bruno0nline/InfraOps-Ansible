@@ -1,0 +1,9 @@
+
+Atualizações aplicadas em {{ ansible_date_time.date }} - {{ ansible_date_time.time }}
+Host: {{ inventory_hostname }}
+Atualizações:
+{% for item in win_update_result.updates.values() %}
+- {{ item.title }} (KB: {{ item.kb | join(', ') }})
+{% endfor %}
+Reiniciado: {{ win_update_result.rebooted }}
+

@@ -1,0 +1,5 @@
+---
+# vars file for roles/windows-update
+
+icategory_names: "{{ win_update_categories }}"
+

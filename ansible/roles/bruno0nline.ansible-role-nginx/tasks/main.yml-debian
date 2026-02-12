@@ -1,0 +1,66 @@
+---
+- name: SYSTEM | Adding Nginx repository for Debian-based systems
+  ansible.builtin.apt_repository:
+    repo: "deb http://nginx.org/packages/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} nginx"
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: SYSTEM | Updating System (Debian-based)
+  ansible.builtin.apt:
+    update_cache: yes
+    upgrade: dist
+  tags: update_system
+
+- name: NGINX | Installing nginx (latest version)
+  ansible.builtin.apt:
+    name: nginx
+    state: latest
+  tags: install_nginx
+
+- name: NGINX | Creating directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: 700
+    owner: root
+    group: root
+  with_items:
+    - /etc/nginx/features
+    - /etc/nginx/cert
+    - /etc/nginx/vhosts.d
+
+- name: NGINX | Copying configuration files
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: root
+    group: root
+    mode: 0644
+    force: yes
+    backup: yes
+  with_items:
+    - { src: 'nginx.conf', dest: '/etc/nginx/nginx.conf' }
+    - { src: 'gzip.conf', dest: '/etc/nginx/features/gzip.conf' }
+    - { src: 'ssl.conf', dest: '/etc/nginx/features/ssl.conf' }
+    - { src: 'vhost.example', dest: '/etc/nginx/vhosts.d/vhost.example' }
+    - { src: 'dhparam.pem', dest: '/etc/nginx/cert/dhparam.pem' }
+  tags: copy_nginx_files
+
+- name: NGINX | Creating nginx root directory
+  ansible.builtin.file:
+    path: "{{ root_dir }}"
+    state: directory
+    mode: 0775
+    owner: www-data
+    group: www-data
+    recurse: yes
+
+- name: NGINX | Extracting static website (template)
+  ansible.builtin.unarchive:
+    src: website.tar.gz
+    dest: "{{ root_dir }}"
+    owner: www-data
+    group: www-data
+    remote_src: no
+  notify: Restarting nginx
+

@@ -1,0 +1,7 @@
+---
+
+packages:
+  - tcpdump
+  - mariadb105-server
+
+...

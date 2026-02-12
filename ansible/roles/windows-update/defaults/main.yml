@@ -1,0 +1,7 @@
+---
+win_update_categories:
+  - SecurityUpdates
+  - CriticalUpdates
+
+win_update_reboot: false
+

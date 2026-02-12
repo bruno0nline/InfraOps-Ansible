@@ -1,0 +1,20 @@
+---
+
+- name: Testando variaveis
+  hosts: ansible
+  vars:
+    message: "Mensagem de teste da task de DEBUG"
+    packages:
+      - htop
+      - vim
+  tasks:
+    - name: DEBUG | {{ message }}
+      ansible.builtin.debug:
+        msg: "{{ message }}"
+
+    - name: DNF | Install packages
+      ansible.builtin.dnf:
+        name: "{{ packages }}"
+        state: latest
+
+...
